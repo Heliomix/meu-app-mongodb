@@ -13,6 +13,12 @@ bun run test
 bun run build
 ```
 
+## Banco novo e primeiro acesso
+
+Aplique em ordem os arquivos SQL numerados de `drizzle/migrations/` em um projeto Supabase novo. Desative o cadastro público no painel de autenticação. As contas da equipe são criadas pelo administrador dentro do Mayu.
+
+Crie no Worker o segredo `MAYU_SETUP_CODE` com um valor aleatório de uso inicial. Na tela de login, escolha seu usuário e sua senha e preencha o código de configuração. Depois de confirmar o acesso do administrador, remova o segredo do Worker.
+
 ## Publicação e atualizações
 
 No repositório `Heliomix/meu-app-mongodb`, o workflow `.github/workflows/mayu-cloudflare.yml` testa, compila e publica esta pasta no Cloudflare Workers quando ela muda na branch `master`.

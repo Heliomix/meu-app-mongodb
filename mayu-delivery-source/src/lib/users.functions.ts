@@ -34,17 +34,32 @@ async function createAccount(username: string, password: string, role: "admin" |
 }
 
 export const needsSetup = createServerFn({ method: "GET" }).handler(async () => {
+  if (!process.env.MAYU_SETUP_CODE) return false;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { count } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
-  return (count ?? 0) === 0;
+  const { count, error } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
+  if (error) throw new Error("Não foi possível verificar a configuração inicial");
+  return count === 0;
 });
 
 export const createFirstAdmin = createServerFn({ method: "POST" })
-  .inputValidator(validate)
+  .validator((input: { username: string; password: string; setupCode: string }) => ({
+    ...validate(input),
+    setupCode: typeof input.setupCode === "string" ? input.setupCode : "",
+  }))
   .handler(async ({ data }) => {
+    const expected = process.env.MAYU_SETUP_CODE;
+    if (!expected || !data.setupCode || data.setupCode.length > 128) throw new Error("Código de configuração inválido");
+    const { timingSafeEqual } = await import("node:crypto");
+    const encodedExpected = Buffer.from(expected);
+    const encodedSubmitted = Buffer.from(data.setupCode);
+    if (encodedExpected.length !== encodedSubmitted.length || !timingSafeEqual(encodedExpected, encodedSubmitted)) {
+      throw new Error("Código de configuração inválido");
+    }
+
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { count } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
-    if ((count ?? 0) > 0) throw new Error("O administrador já foi criado");
+    const { count, error } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
+    if (error || count === null) throw new Error("Não foi possível verificar a configuração inicial");
+    if (count > 0) throw new Error("O administrador já foi criado");
     await createAccount(data.username, data.password, "admin");
     return { ok: true };
   });

@@ -1,1 +1,4 @@
-project_id = "olnsfmxegodmnqcfmgqe"
+project_id = "mayu-delivery"
+
+[auth]
+enable_signup = false

@@ -31,6 +31,7 @@ function AuthPage() {
   const [setup, setSetup] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [setupCode, setSetupCode] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => { checkSetup().then(setSetup).catch(() => {}); }, [checkSetup]);
@@ -39,7 +40,7 @@ function AuthPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      if (setup) await firstAdmin({ data: { username, password } });
+      if (setup) await firstAdmin({ data: { username, password, setupCode } });
       const { error } = await supabase.auth.signInWithPassword({ email: usernameToEmail(username), password });
       if (error) { toast.error("Usuário ou senha incorretos"); return; }
       navigate({ to: "/" });
@@ -66,6 +67,12 @@ function AuthPage() {
           <Label htmlFor="pw">Senha</Label>
           <PasswordInput id="pw" autoComplete={setup ? "new-password" : "current-password"} required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
+        {setup && (
+          <div className="space-y-1">
+            <Label htmlFor="setup-code">Código de configuração</Label>
+            <PasswordInput id="setup-code" autoComplete="off" required value={setupCode} onChange={(e) => setSetupCode(e.target.value)} />
+          </div>
+        )}
         <Button className="w-full" disabled={loading}>{setup ? "Criar administrador" : "Entrar"}</Button>
         {!setup && <p className="text-center text-xs text-muted-foreground">Esqueceu a senha? Peça ao administrador.</p>}
       </form>
