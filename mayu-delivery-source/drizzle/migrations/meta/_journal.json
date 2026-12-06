@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795653219869,
+      "tag": "0000_create_inventory",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795653929472,
+      "tag": "0001_team_users",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795654115103,
+      "tag": "0002_team_member_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795654453586,
+      "tag": "0003_order_status_barcode",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795957132475,
+      "tag": "0004_link_products_to_first_invoice_supplier",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796263866452,
+      "tag": "0005_remove_unidentified_supplier_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796263903255,
+      "tag": "0006_link_remaining_products_to_identified_supplier",
+      "breakpoints": true
+    }
+  ]
+}

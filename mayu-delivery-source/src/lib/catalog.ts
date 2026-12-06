@@ -1,0 +1,14 @@
+// Lista de compras padrão do Mayu Delivery (das folhas de compras).
+export const CATALOG: Record<string, string[]> = {
+  Mercearia: ["Achocolatado","Açúcar cristal","Açúcar refinado","Amido de milho","Arroz branco","Azeite extra virgem","Colorau","Cream cheese","Creme de leite fresco","Farinha de mandioca","Farinha de trigo","Feijão","Flocos de arroz","Flor de sal","Folha de louro","Fubá","Leite de coco","Leite integral","Macarrão espaguete","Manteiga","Mel","Melado de cana","Molho de tomate","Mostarda amarela","Óleo de soja","Orégano","Palmito","Páprica picante","Pó de café","Queijo coalho","Sal fino","Sal grosso","Shimeji escuro","Shitake","Vinagre branco"],
+  Oriental: ["Ajinomoto","Arroz japonês","Azeite trufado Colitali","Azeite trufado La Pastina","Corante San-Ei vermelho","Edamame","Farinha panko","Gás para maçarico","Gengibre em conserva","Gergelim branco","Gergelim preto","Hondashi","Massa para yakissoba","Molho de ostra","Nori","Óleo de gergelim","Pasta missô","Pimenta sriracha","Pimenta tabasco","Pimenta togarashi","Saquê culinário","Shoyu sachê","Shoyu tradicional","Sweet chilli","Tempero para sushi","Tofu","Tonkatsu","Wasabi"],
+  Ailton: ["Giosa","Harumaki camarão","Harumaki frango","Harumaki legumes"],
+  Carnes: ["Contra filé","Filé mignon","Peito de frango"],
+  "Peixes e similares": ["Alho negro","Atum","Camarão 41/50 - sushi e fry","Camarão 61/70 - ebi roll","Camarão VG 16/20","Dourado","Haddock carpaccio","Haddock lombo","Kani","Ovas massago black","Ovas massago laranja","Polvo","Salmão","Tilápia","Wakame"],
+  Embalagens: ["Embalagem mini 00","Embalagem 00","Embalagem 02","Embalagem 03","Embalagem bento rasa","Embalagem fry","Embalagem harumaki","Embalagem para ceviche","Embalagem para poke","Embalagem shimeji","Embalagem yakissoba","Nozoki","Pote para molho","Pote para sopa","Temakeira retangular"],
+  Limpeza: ["Bucha amarela","Bucha verde grossa","Desincrustante","Desinfetante","Detergente neutro","Limpa inox","Luva G","Luva M","Multiuso com cloro","Multiuso comum","Pano de chão","Papel toalha cozinha","Papel toalha funcionário","Rodo","Saco de lixo 100 L","Saco de lixo 200 L","Vassoura","Álcool líquido"],
+  Bebidas: ["Água com gás","Cerveja","Coca-Cola normal","Coca-Cola zero","Guaraná normal","Guaraná zero","Sake Azuma Kirin","Suco pêssego","Suco uva","Vinho branco","Vinho rosé","Vinho tinto"],
+  "Nectar da Serra": ["Brownie","Farofa","Ganache"],
+  Diversos: ["Bobina impressora","Bobina picotada 20x35","Bobina picotada 30x40","Bobina picotada 40x60","Durex 18mm","Durex 45mm","Espeto de bambu","Etiqueta manual","Faca descartável","Garfo descartável","Grampo de grampeador","Perfex","PVC filme","Saco para molho delivery","Sacola grande 40x50","Sacola pequena 35x48","Touca descartável","Hashi Mayu","Saco papel grande","Saco papel pequeno","Colher para sobremesa"],
+};
+export const CATEGORIES = [...Object.keys(CATALOG), "Geral"];

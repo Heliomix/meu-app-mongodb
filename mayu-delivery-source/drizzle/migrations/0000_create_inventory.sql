@@ -1,0 +1,14 @@
+CREATE TABLE public.suppliers (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), name text NOT NULL, phone text NOT NULL DEFAULT '', created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE public.products (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), name text NOT NULL, category text NOT NULL DEFAULT 'Geral', unit text NOT NULL DEFAULT 'un', stock_qty numeric NOT NULL DEFAULT 0, min_qty numeric NOT NULL DEFAULT 0, last_price numeric, supplier_id uuid REFERENCES public.suppliers(id) ON DELETE SET NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE public.price_history (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), product_id uuid NOT NULL REFERENCES public.products(id) ON DELETE CASCADE, supplier_name text NOT NULL DEFAULT '', price numeric NOT NULL, qty numeric NOT NULL DEFAULT 0, invoice_date date NOT NULL DEFAULT current_date, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE public.orders (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), supplier_id uuid REFERENCES public.suppliers(id) ON DELETE SET NULL, items jsonb NOT NULL DEFAULT '[]', message text NOT NULL DEFAULT '', created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.suppliers, public.products, public.price_history, public.orders TO authenticated;
+GRANT ALL ON public.suppliers, public.products, public.price_history, public.orders TO service_role;
+ALTER TABLE public.suppliers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.price_history ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
+CREATE POLICY own ON public.suppliers FOR ALL TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+CREATE POLICY own ON public.products FOR ALL TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+CREATE POLICY own ON public.price_history FOR ALL TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+CREATE POLICY own ON public.orders FOR ALL TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
